@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}JobPortal | Landing{% endblock %}
+
+{% block content %}
+<section class="hero py-5">
+  <div class="container py-4">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <div class="d-flex gap-2 mb-3 flex-wrap">
+          <span class="pill">🔥 Fast Hiring</span>
+          <span class="pill">✅ Verified Jobs</span>
+          <span class="pill">⚡ Simple Apply</span>
+        </div>
+
+        <h1 class="display-5 fw-bold lh-sm">
+          Find your next <span class="brand-gradient">dream job</span> faster 🚀
+        </h1>
+
+        <p class="text-muted mt-3 fs-5">
+          Apply to jobs, track applications, and hire talent — all in one place.
+        </p>
+
+        <div class="d-flex gap-2 mt-4 flex-wrap">
+          <a href="/jobs" class="btn btn-dark soft-btn">Browse Jobs</a>
+          {% if not current_user.is_authenticated %}
+            <a href="/register" class="btn btn-outline-dark soft-btn">Create Account</a>
+          {% else %}
+            <a href="/dashboard" class="btn btn-outline-dark soft-btn">Go to Dashboard</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="glass-card p-4">
+          <h5 class="fw-bold mb-3">Search Jobs</h5>
+
+          <form method="GET" action="/jobs">
+            <div class="row g-2">
+              <div class="col-md-6">
+                <input class="form-control" name="q" placeholder="Job title (e.g. Python Dev)">
+              </div>
+              <div class="col-md-6">
+                <input class="form-control" name="loc" placeholder="Location (e.g. Mumbai)">
+              </div>
+              <div class="col-12">
+                <button class="btn btn-primary w-100 soft-btn">Search</button>
+              </div>
+            </div>
+          </form>
+
+          <hr class="my-4">
+
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="stat-card p-3">
+                <div class="text-muted small">Hiring</div>
+                <div class="fw-bold">Recruiters</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="stat-card p-3">
+                <div class="text-muted small">Applying</div>
+                <div class="fw-bold">Job Seekers</div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="stat-card p-3">
+                <div class="text-muted small">One-click flow</div>
+                <div class="fw-bold">Post → Apply → Track ✅</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3 mt-5">
+      <div class="col-md-4">
+        <div class="stat-card p-4 h-100">
+          <h5 class="fw-bold">Simple Apply</h5>
+          <p class="text-muted mb-0">Job seekers can apply instantly and track status.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card p-4 h-100">
+          <h5 class="fw-bold">Recruiter Panel</h5>
+          <p class="text-muted mb-0">Post jobs and manage applicants with one click.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card p-4 h-100">
+          <h5 class="fw-bold">Modern UI</h5>
+          <p class="text-muted mb-0">Clean dashboard experience just like premium apps.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

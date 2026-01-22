@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Recruiter Dashboard | JobPortal{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row g-4">
+
+    <div class="col-lg-8">
+      <div class="glass-card p-4 mb-4">
+        <h3 class="fw-bold mb-1">Welcome {{ user.name }} 👋</h3>
+        <p class="text-muted mb-0">Post jobs and manage applicants like a pro.</p>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="stat-card p-4 h-100">
+            <div class="text-muted small">Quick</div>
+            <div class="fw-bold mb-3">Post Job</div>
+            <p class="text-muted mb-3">Create a new job post in seconds.</p>
+            <a href="/post-job" class="btn btn-primary soft-btn w-100">➕ Post Job</a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="stat-card p-4 h-100">
+            <div class="text-muted small">Manage</div>
+            <div class="fw-bold mb-3">Applicants</div>
+            <p class="text-muted mb-3">See who applied and update status.</p>
+            <a href="/applicants" class="btn btn-outline-success soft-btn w-100">👥 View Applicants</a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="stat-card p-4 h-100">
+            <div class="text-muted small">Explore</div>
+            <div class="fw-bold mb-3">All Jobs</div>
+            <p class="text-muted mb-3">Check job listings on your portal.</p>
+            <a href="/jobs" class="btn btn-outline-dark soft-btn w-100">📋 View Jobs</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="stat-card p-4">
+        <h5 class="fw-bold mb-2">Recruiter Tools</h5>
+        <p class="text-muted mb-3">Hire faster with clean workflow.</p>
+
+        <div class="border rounded-4 p-3 bg-light">
+          <div class="fw-semibold">{{ user.name }}</div>
+          <div class="text-muted small">{{ user.email }}</div>
+          <div class="mt-2">
+            <span class="badge text-bg-warning">recruiter</span>
+          </div>
+        </div>
+
+        <a href="/post-job" class="btn btn-dark soft-btn w-100 mt-3">⚡ Post New Job</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

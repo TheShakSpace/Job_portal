@@ -1,7 +1,8 @@
 from flask import render_template, redirect, url_for, request, flash
-from app.models import db, User, Job, Application
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import login_user, logout_user, login_required, current_user
+
+from app.models import db, User, Job, Application
 
 
 def register_routes(app):
@@ -21,6 +22,7 @@ def register_routes(app):
                 return redirect(url_for("register"))
 
             hashed_password = generate_password_hash(password)
+
             new_user = User(
                 name=name,
                 email=email,
@@ -57,11 +59,13 @@ def register_routes(app):
         return render_template("login.html")
 
 
-    # -------------------- Dashboard --------------------
+    # -------------------- Dashboard (Separate UI) --------------------
     @app.route("/dashboard")
     @login_required
     def dashboard():
-        return render_template("dashboard.html", user=current_user)
+        if current_user.role == "recruiter":
+            return render_template("recruiter_dashboard.html", user=current_user)
+        return render_template("jobseeker_dashboard.html", user=current_user)
 
 
     # -------------------- Logout --------------------
@@ -188,7 +192,7 @@ def register_routes(app):
 
         app_obj = Application.query.get_or_404(app_id)
 
-        # Ensure recruiter can update only their jobs
+        # Recruiter can only update applications of their own jobs
         job = Job.query.get(app_obj.job_id)
         if job.recruiter_id != current_user.id:
             flash("Not allowed ❌", "danger")

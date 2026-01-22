@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Job Seeker Dashboard | JobPortal{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row g-4">
+
+    <div class="col-lg-8">
+      <div class="glass-card p-4 mb-4">
+        <h3 class="fw-bold mb-1">Hey {{ user.name }} 👋</h3>
+        <p class="text-muted mb-0">Ready to apply for something amazing today?</p>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="stat-card p-4 h-100">
+            <div class="text-muted small">Action</div>
+            <div class="fw-bold mb-3">Browse Jobs</div>
+            <p class="text-muted mb-3">Explore the latest openings and apply instantly.</p>
+            <a href="/jobs" class="btn btn-success soft-btn w-100">🔍 Browse Jobs</a>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="stat-card p-4 h-100">
+            <div class="text-muted small">Action</div>
+            <div class="fw-bold mb-3">My Applications</div>
+            <p class="text-muted mb-3">Track status: pending / accepted / rejected.</p>
+            <a href="/my-applications" class="btn btn-outline-dark soft-btn w-100">📄 My Applications</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="stat-card p-4">
+        <h5 class="fw-bold mb-3">Your Profile</h5>
+
+        <div class="border rounded-4 p-3 bg-light">
+          <div class="fw-semibold">{{ user.name }}</div>
+          <div class="text-muted small">{{ user.email }}</div>
+          <div class="mt-2">
+            <span class="badge text-bg-primary">jobseeker</span>
+          </div>
+        </div>
+
+        <a href="/jobs" class="btn btn-dark soft-btn w-100 mt-3">🚀 Start Applying</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
